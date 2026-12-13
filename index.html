@@ -96,7 +96,7 @@
     <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
       <span class="eyebrow">OUR MOMENTS</span>
       <h2 id="gallery-title">우리의 순간</h2>
-      <!-- 사진: class="wide"는 가로로 긴 사진입니다. 세로 사진은 두 장씩 짝을 맞춰 주세요. -->
+      <!-- 사진: wide는 한 줄을 다 쓰는 가로 사진, tall은 두 줄 높이의 세로 사진, fill은 tall 옆에 위아래로 쌓는 가로 사진입니다. 나머지 세로 사진은 두 장씩 짝을 맞춰 주세요. -->
       <ul class="gallery-list" data-gallery>
         <li class="wide"><a href="assets/photos/01.jpg"><img src="assets/photos/small/01.jpg" width="960" height="640" alt="흰 벽 앞에서 머리를 맞대고 활짝 웃는 국환과 재희" loading="lazy" decoding="async"></a></li>
         <li><a href="assets/photos/02.jpg"><img src="assets/photos/small/02.jpg" width="520" height="780" alt="부케를 들고 나란히 선 국환과 재희" loading="lazy" decoding="async"></a></li>
@@ -105,10 +105,9 @@
         <li><a href="assets/photos/05.jpg"><img src="assets/photos/small/05.jpg" width="520" height="780" alt="초록 나무 아래 테이블에 마주 앉아 바라보는 두 사람" loading="lazy" decoding="async"></a></li>
         <li><a href="assets/photos/06.jpg"><img src="assets/photos/small/06.jpg" width="520" height="780" alt="꽃으로 꾸민 하얀 계단에 선 두 사람" loading="lazy" decoding="async"></a></li>
         <li><a href="assets/photos/07.jpg"><img src="assets/photos/small/07.jpg" width="520" height="780" alt="꽃으로 꾸민 하얀 계단에 선 재희" loading="lazy" decoding="async"></a></li>
-        <li class="wide"><a href="assets/photos/08.jpg"><img src="assets/photos/small/08.jpg" width="960" height="640" alt="꽃과 초가 놓인 테이블에 나란히 앉은 두 사람" loading="lazy" decoding="async"></a></li>
-        <li><a href="assets/photos/09.jpg"><img src="assets/photos/small/09.jpg" width="520" height="780" alt="꽃 사이에서 부케를 바라보는 재희" loading="lazy" decoding="async"></a></li>
-        <li><a href="assets/photos/10.jpg"><img src="assets/photos/small/10.jpg" width="520" height="780" alt="꽃 사이에 선 국환" loading="lazy" decoding="async"></a></li>
-        <li class="wide"><a href="assets/photos/11.jpg"><img src="assets/photos/small/11.jpg" width="960" height="640" alt="노란 유채꽃밭에서 마주 보는 두 사람" loading="lazy" decoding="async"></a></li>
+        <li class="tall"><a href="assets/photos/09.jpg"><img src="assets/photos/small/09.jpg" width="520" height="780" alt="꽃 사이에서 부케를 바라보는 재희" loading="lazy" decoding="async"></a></li>
+        <li class="fill"><a href="assets/photos/08.jpg"><img src="assets/photos/small/08.jpg" width="960" height="640" alt="꽃과 초가 놓인 테이블에 나란히 앉은 두 사람" loading="lazy" decoding="async"></a></li>
+        <li class="fill"><a href="assets/photos/11.jpg"><img src="assets/photos/small/11.jpg" width="960" height="640" alt="노란 유채꽃밭에서 마주 보는 두 사람" loading="lazy" decoding="async"></a></li>
         <li><a href="assets/photos/12.jpg"><img src="assets/photos/small/12.jpg" width="520" height="780" alt="초록 숲길에서 손을 잡고 걷는 두 사람" loading="lazy" decoding="async"></a></li>
         <li><a href="assets/photos/13.jpg"><img src="assets/photos/small/13.jpg" width="520" height="780" alt="전구 불빛 아래 나란히 앉은 두 사람" loading="lazy" decoding="async"></a></li>
         <li class="wide"><a href="assets/photos/14.jpg"><img src="assets/photos/small/14.jpg" width="960" height="640" alt="유채꽃밭 앞 나무 울타리에 앉은 두 사람" loading="lazy" decoding="async"></a></li>
@@ -161,9 +160,9 @@
         <details class="account-group">
           <summary><span>신부측 계좌번호</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
           <div class="account-list">
-            <div class="account-row"><div><p class="account-owner"><span>신부</span><strong>맹재희</strong></p><p class="account-pending">은행 · 계좌번호 등록 예정</p></div><button type="button" class="account-copy" disabled aria-label="맹재희 계좌 등록 후 복사 가능">복사</button></div>
-            <div class="account-row"><div><p class="account-owner"><span>아버지</span><strong>맹익재</strong></p><p class="account-pending">은행 · 계좌번호 등록 예정</p></div><button type="button" class="account-copy" disabled aria-label="맹익재 계좌 등록 후 복사 가능">복사</button></div>
-            <div class="account-row"><div><p class="account-owner"><span>어머니</span><strong>손은희</strong></p><p class="account-pending">은행 · 계좌번호 등록 예정</p></div><button type="button" class="account-copy" disabled aria-label="손은희 계좌 등록 후 복사 가능">복사</button></div>
+            <div class="account-row"><div><p class="account-owner"><span>신부</span><strong>맹재희</strong></p><p class="account-number">신한은행 <span data-account-number>110-475-033570</span></p></div><button type="button" class="account-copy" data-copy-account="맹재희" aria-label="맹재희 계좌번호 복사">복사</button></div>
+            <div class="account-row"><div><p class="account-owner"><span>아버지</span><strong>맹익재</strong></p><p class="account-number">새마을금고 <span data-account-number>9003-2975-8349-5</span></p></div><button type="button" class="account-copy" data-copy-account="맹익재" aria-label="맹익재 계좌번호 복사">복사</button></div>
+            <div class="account-row"><div><p class="account-owner"><span>어머니</span><strong>손은희</strong></p><p class="account-number">신한은행 <span data-account-number>110-016-820993</span></p></div><button type="button" class="account-copy" data-copy-account="손은희" aria-label="손은희 계좌번호 복사">복사</button></div>
           </div>
         </details>
       </div>

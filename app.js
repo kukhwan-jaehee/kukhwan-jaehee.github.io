@@ -48,6 +48,11 @@
   document.querySelectorAll('[data-share]').forEach(button => button.addEventListener('click', share));
   document.querySelectorAll('[data-copy-address]').forEach(button => button.addEventListener('click', () => copy(ADDRESS, '예식장 주소를 복사했어요.')));
   document.querySelectorAll('[data-copy-link]').forEach(button => button.addEventListener('click', () => copy(SITE_URL, '청첩장 링크를 복사했어요.')));
+  // 은행 앱에 바로 붙여 넣을 수 있게 숫자만 복사합니다.
+  document.querySelectorAll('[data-copy-account]').forEach(button => button.addEventListener('click', () => {
+    const number = button.closest('.account-row').querySelector('[data-account-number]').textContent.replace(/\D/g, '');
+    copy(number, `${button.dataset.copyAccount} 님의 계좌번호를 복사했어요.`);
+  }));
   const mapDialog = document.querySelector('#map-dialog');
   document.querySelector('[data-open-map]').addEventListener('click', () => mapDialog.showModal());
   document.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
