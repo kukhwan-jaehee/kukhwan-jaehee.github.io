@@ -59,44 +59,25 @@
     });
   });
 
-  function setupSlider(slider) {
-    const track = slider.querySelector('[data-slider-track]');
-    const slides = [...track.children];
-    const previous = slider.querySelector('[data-slider-prev]');
-    const next = slider.querySelector('[data-slider-next]');
-    const dots = slider.querySelector('[data-slider-dots]');
-    if (slides.length < 2) return;
+  // 옆으로 밀어 넘기는 사진 묶음입니다. 표지와 사진 크게 보기에서 함께 씁니다.
+  function createSwiper(track, count, onShow) {
     const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const clamp = index => Math.max(0, Math.min(slides.length - 1, index));
+    const clamp = index => Math.max(0, Math.min(count - 1, index));
     let current = 0;
     let moving = false;
     let settleTimer;
 
-    function goTo(index) {
+    function show(index) {
+      current = index;
+      onShow(index);
+    }
+
+    function goTo(index, instantly = false) {
       const target = clamp(index);
       // 이동이 끝나기 전에 또 눌러도 그다음 사진으로 이어지도록 목적지를 먼저 표시합니다.
       moving = true;
       show(target);
-      track.scrollTo({left: target * track.clientWidth, behavior: calmMotion.matches ? 'auto' : 'smooth'});
-    }
-
-    const dotButtons = slides.map((slide, index) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.setAttribute('aria-label', `사진 ${index + 1} / ${slides.length} 보기`);
-      dot.addEventListener('click', () => goTo(index));
-      dots.append(dot);
-      return dot;
-    });
-
-    function show(index) {
-      current = index;
-      dotButtons.forEach((dot, position) => {
-        if (position === index) dot.setAttribute('aria-current', 'true');
-        else dot.removeAttribute('aria-current');
-      });
-      previous.disabled = index === 0;
-      next.disabled = index === slides.length - 1;
+      track.scrollTo({left: target * track.clientWidth, behavior: instantly || calmMotion.matches ? 'instant' : 'smooth'});
     }
 
     function syncWithScroll() {
@@ -116,8 +97,38 @@
       event.preventDefault();
       goTo(current + (event.key === 'ArrowRight' ? 1 : -1));
     });
-    previous.addEventListener('click', () => goTo(current - 1));
-    next.addEventListener('click', () => goTo(current + 1));
+    return {goTo, step: amount => goTo(current + amount)};
+  }
+
+  function setupSlider(slider) {
+    const track = slider.querySelector('[data-slider-track]');
+    const slides = [...track.children];
+    const previous = slider.querySelector('[data-slider-prev]');
+    const next = slider.querySelector('[data-slider-next]');
+    const dots = slider.querySelector('[data-slider-dots]');
+    if (slides.length < 2) return;
+
+    const dotButtons = slides.map((slide, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `사진 ${index + 1} / ${slides.length} 보기`);
+      dot.addEventListener('click', () => swiper.goTo(index));
+      dots.append(dot);
+      return dot;
+    });
+
+    function show(index) {
+      dotButtons.forEach((dot, position) => {
+        if (position === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      previous.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+    }
+
+    const swiper = createSwiper(track, slides.length, show);
+    previous.addEventListener('click', () => swiper.step(-1));
+    next.addEventListener('click', () => swiper.step(1));
     [previous, next, dots].forEach(control => { control.hidden = false; });
     show(0);
 
@@ -127,6 +138,60 @@
     else window.addEventListener('load', loadRest, {once: true});
   }
   document.querySelectorAll('[data-slider]').forEach(setupSlider);
+
+  function setupGallery(list) {
+    const links = [...list.querySelectorAll('a')];
+    const more = document.querySelector('[data-gallery-more]');
+    const dialog = document.querySelector('#photo-dialog');
+    const track = dialog.querySelector('[data-photo-track]');
+    const count = dialog.querySelector('[data-photo-count]');
+    const previous = dialog.querySelector('[data-photo-prev]');
+    const next = dialog.querySelector('[data-photo-next]');
+
+    list.classList.add('is-short');
+    more.hidden = links.length <= 7;
+    more.addEventListener('click', () => {
+      list.classList.remove('is-short');
+      more.hidden = true;
+      links[7].focus({preventScroll: true});
+    });
+
+    const photos = links.map(link => {
+      const slide = document.createElement('li');
+      const photo = document.createElement('img');
+      photo.alt = link.querySelector('img').alt;
+      photo.decoding = 'async';
+      slide.append(photo);
+      track.append(slide);
+      return photo;
+    });
+
+    function show(index) {
+      // 큰 사진은 보고 있는 것과 양옆 것만 받습니다.
+      [index, index + 1, index - 1].forEach(near => {
+        if (photos[near] && !photos[near].src) photos[near].src = links[near].href;
+      });
+      count.textContent = `${index + 1} / ${photos.length}`;
+      previous.disabled = index === 0;
+      next.disabled = index === photos.length - 1;
+    }
+
+    const swiper = createSwiper(track, photos.length, show);
+    previous.addEventListener('click', () => swiper.step(-1));
+    next.addEventListener('click', () => swiper.step(1));
+    links.forEach((link, index) => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      track.focus({preventScroll: true});
+      swiper.goTo(index, true);
+      // 휴대폰의 뒤로 가기를 누르면 청첩장을 나가지 않고 사진만 닫히게 합니다.
+      history.pushState({photo: true}, '');
+    }));
+    window.addEventListener('popstate', () => { if (dialog.open) dialog.close(); });
+    dialog.addEventListener('close', () => { if (history.state?.photo) history.back(); });
+  }
+  document.querySelectorAll('[data-gallery]').forEach(setupGallery);
 
   function setupMusic(button) {
     const path = button.dataset.music;
@@ -212,17 +277,20 @@
 
   if ('IntersectionObserver' in window) {
     const links = [...document.querySelectorAll('.bottom-nav a')];
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const visible = new Set();
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        links.forEach(link => {
-          const selected = link.hash === `#${entry.target.id}`;
-          link.classList.toggle('active', selected);
-          if (selected) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
+      entries.forEach(entry => visible[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+      // 두 영역이 함께 보이면 아래쪽 것을 지금 보는 곳으로 표시합니다.
+      const section = sections.filter(item => visible.has(item)).pop();
+      if (!section) return;
+      links.forEach(link => {
+        const selected = link.hash === `#${section.id}`;
+        link.classList.toggle('active', selected);
+        if (selected) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       });
     }, {rootMargin:'-10% 0px -55% 0px', threshold:0});
-    document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
+    sections.forEach(section => observer.observe(section));
   }
 })();
