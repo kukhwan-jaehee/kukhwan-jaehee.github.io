@@ -64,7 +64,7 @@
     });
   });
 
-  // 옆으로 밀어 넘기는 사진 묶음입니다. 표지와 사진 크게 보기에서 함께 씁니다.
+  // 사진 크게 보기에서 옆으로 밀어 넘기는 동작입니다.
   function createSwiper(track, count, onShow) {
     const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const clamp = index => Math.max(0, Math.min(count - 1, index));
@@ -104,45 +104,6 @@
     });
     return {goTo, step: amount => goTo(current + amount)};
   }
-
-  function setupSlider(slider) {
-    const track = slider.querySelector('[data-slider-track]');
-    const slides = [...track.children];
-    const previous = slider.querySelector('[data-slider-prev]');
-    const next = slider.querySelector('[data-slider-next]');
-    const dots = slider.querySelector('[data-slider-dots]');
-    if (slides.length < 2) return;
-
-    const dotButtons = slides.map((slide, index) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.setAttribute('aria-label', `사진 ${index + 1} / ${slides.length} 보기`);
-      dot.addEventListener('click', () => swiper.goTo(index));
-      dots.append(dot);
-      return dot;
-    });
-
-    function show(index) {
-      dotButtons.forEach((dot, position) => {
-        if (position === index) dot.setAttribute('aria-current', 'true');
-        else dot.removeAttribute('aria-current');
-      });
-      previous.disabled = index === 0;
-      next.disabled = index === slides.length - 1;
-    }
-
-    const swiper = createSwiper(track, slides.length, show);
-    previous.addEventListener('click', () => swiper.step(-1));
-    next.addEventListener('click', () => swiper.step(1));
-    [previous, next, dots].forEach(control => { control.hidden = false; });
-    show(0);
-
-    // 첫 화면이 다 뜬 뒤 나머지 사진을 미리 받아, 넘길 때 빈 화면이 보이지 않게 합니다.
-    const loadRest = () => slides.forEach(slide => slide.querySelector('img').setAttribute('loading', 'eager'));
-    if (document.readyState === 'complete') loadRest();
-    else window.addEventListener('load', loadRest, {once: true});
-  }
-  document.querySelectorAll('[data-slider]').forEach(setupSlider);
 
   function setupGallery(list) {
     const links = [...list.querySelectorAll('a')];

@@ -35,20 +35,8 @@
   <main class="invitation-page" id="top">
     <header class="cover">
       <div class="cover-masthead"><span>OUR WEDDING DAY</span><time datetime="2027-02-13T14:00:00+09:00">2027. 02. 13</time></div>
-      <!-- 표지 사진: 아래 목록의 순서대로 보입니다. 사진을 더하거나 빼면 점 개수는 자동으로 맞춰집니다. -->
-      <div class="cover-slider" data-slider role="group" aria-roledescription="사진 넘겨 보기" aria-label="국환과 재희의 사진">
-        <div class="cover-photo">
-          <ul class="cover-track" data-slider-track tabindex="0" aria-label="좌우로 넘겨 볼 수 있습니다">
-            <li class="cover-slide"><img src="assets/photos/15.jpg" width="1067" height="1600" alt="가로수길에서 손을 내밀며 웃는 두 사람의 흑백 사진" fetchpriority="high"></li>
-            <li class="cover-slide"><img src="assets/photos/03.jpg" width="1067" height="1600" alt="푸른 하늘과 산을 배경으로 서로 기대어 선 두 사람" loading="lazy" decoding="async"></li>
-            <li class="cover-slide"><img src="assets/photos/06.jpg" width="1067" height="1600" alt="꽃으로 꾸민 하얀 계단에 선 두 사람" loading="lazy" decoding="async"></li>
-            <li class="cover-slide"><img src="assets/photos/16.jpg" width="1067" height="1600" alt="유채꽃밭 앞 작은 테이블에 앉아 마주 보는 두 사람" loading="lazy" decoding="async"></li>
-          </ul>
-          <button class="cover-arrow cover-arrow-prev" type="button" data-slider-prev aria-label="이전 사진" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
-          <button class="cover-arrow cover-arrow-next" type="button" data-slider-next aria-label="다음 사진" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
-        </div>
-        <div class="cover-dots" data-slider-dots hidden></div>
-      </div>
+      <!-- 표지 사진: 바꿀 때는 위쪽 <head>의 preload 주소도 같은 파일로 맞춰 주세요. -->
+      <div class="cover-photo"><img src="assets/photos/15.jpg" width="1067" height="1600" alt="가로수길에서 손을 내밀며 웃는 두 사람의 흑백 사진" fetchpriority="high"></div>
       <div class="cover-caption">
         <p class="eyebrow">함께하는 첫날, 소중한 당신을 초대합니다</p>
         <h1><span>현국환</span><span class="ampersand" aria-label="그리고">&</span><span>맹재희</span></h1>
@@ -192,8 +180,8 @@
     <ul class="photo-track" data-photo-track tabindex="0" aria-label="좌우로 넘겨 볼 수 있습니다"></ul>
     <p class="photo-count" data-photo-count aria-live="polite"></p>
     <button class="photo-close" type="button" data-close-dialog aria-label="사진 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    <button class="cover-arrow cover-arrow-prev" type="button" data-photo-prev aria-label="이전 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
-    <button class="cover-arrow cover-arrow-next" type="button" data-photo-next aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    <button class="photo-arrow photo-arrow-prev" type="button" data-photo-prev aria-label="이전 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+    <button class="photo-arrow photo-arrow-next" type="button" data-photo-next aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
   </dialog>
   <dialog id="copy-dialog" class="copy-dialog" aria-labelledby="copy-title">
     <div class="dialog-heading"><h2 id="copy-title">길게 눌러 복사해 주세요</h2><button class="close-dialog" type="button" data-close-dialog aria-label="닫기">×</button></div>
